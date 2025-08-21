@@ -1,0 +1,82 @@
+{% load static %}
+
+<div class="person-detail-container">
+    <div class="person-header">
+        <h1>{{ person.full_name }}</h1>
+    </div>
+    
+    <div class="person-content">
+        <div class="person-photo-container">
+            <img src="{% if person.photo %}{{ person.photo.url }}{% else %}{% static 'persons/images/no_photo.png' %}{% endif %}" 
+                 alt="{{ person.full_name }}"
+                 class="person-photo">
+        </div>
+        
+        <div class="person-info">
+            <p class="person-meta"><strong>Статус:</strong> {{ person.worker }}</p>
+            <div class="person-description">
+                {{ person.get_description_markdown|safe }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Основные стили */
+    .person-detail-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        font-family: Arial, sans-serif;
+    }
+    
+    .person-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    
+    .person-content {
+        display: flex;
+        gap: 30px;
+    }
+    
+    .person-photo-container {
+        flex-shrink: 0;
+    }
+    
+    .person-photo {
+        width: 150px;
+        height: auto;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    .person-info {
+        flex-grow: 1;
+    }
+    
+    .person-meta {
+        font-size: 1.1em;
+        margin-bottom: 20px;
+        color: #333;
+    }
+    
+    .person-description {
+        line-height: 1.6;
+    }
+    
+    @media (max-width: 600px) {
+        .person-content {
+            flex-direction: column;
+        }
+        
+        .person-photo-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+    }
+</style>
+
+<script>
+const PERSON_DETAIL_URL = "{% url 'person_detail' 0 %}".replace('0', '__ID__');
+</script>
